@@ -1,4 +1,6 @@
-
+<p align="center">
+  <img src="./banner.svg" alt="Diptargha Pattanayak — Independent Researcher" width="100%" />
+</p>
 <div align="center">
 
 # Hi, I'm Diptargha Pattanayak 👋
