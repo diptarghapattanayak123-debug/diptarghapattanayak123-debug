@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" fill="none" role="img" aria-label="Telemetry Matrix — Flagship Projects">
+  <title>Flagship Research &amp; Engineering Systems Telemetry</title>
+  <defs>
+    <linearGradient id="hudBg" x1="0" y1="0" x2="1280" y2="320" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#05070D"/>
+      <stop offset="50%" stop-color="#080E1B"/>
+      <stop offset="100%" stop-color="#050811"/>
+    </linearGradient>
+    <linearGradient id="hudStroke" x1="0" y1="0" x2="1280" y2="320" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.18"/>
+      <stop offset="50%" stop-color="#A5B4FC" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.18"/>
+    </linearGradient>
+    <linearGradient id="radarSweep" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="ndviGrad" x1="0" y1="0" x2="220" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#34D399"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+    <clipPath id="hudClip">
+      <rect x="0.5" y="0.5" width="1279" height="319" rx="16"/>
+    </clipPath>
+  </defs>
+
+  <style>
+    .mono { font-family: 'JetBrains Mono', 'SFMono-Regular', ui-monospace, Menlo, Monaco, Consolas, monospace; }
+    .sans { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    @keyframes spinRadar { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes waveDraw { 0% { stroke-dashoffset: 320; } 50% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -320; } }
+    @keyframes heat1 { 0%, 100% { opacity: 0.92; } 50% { opacity: 0.28; } }
+    @keyframes heat2 { 0%, 100% { opacity: 0.30; } 50% { opacity: 0.95; } }
+    @keyframes heat3 { 0%, 100% { opacity: 0.65; } 50% { opacity: 0.18; } }
+    .radar-arm { transform-box: fill-box; transform-origin: 0% 100%; animation: spinRadar 4.8s linear infinite; }
+    .ndvi-line { stroke-dasharray: 280; animation: waveDraw 5.5s ease-in-out infinite; }
+    .h1 { animation: heat1 2.8s ease-in-out infinite; }
+    .h2 { animation: heat2 3.4s ease-in-out infinite; }
+    .h3 { animation: heat3 2.3s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) { .radar-arm, .ndvi-line, .h1, .h2, .h3 { animation: none; } }
+  </style>
+
+  <g clip-path="url(#hudClip)">
+    <rect width="1280" height="320" fill="url(#hudBg)"/>
+
+    <!-- Subtle grid background -->
+    <g stroke="#FFFFFF" stroke-opacity="0.035" stroke-width="1">
+      <line x1="426" y1="54" x2="426" y2="300"/>
+      <line x1="854" y1="54" x2="854" y2="300"/>
+      <line x1="36" y1="54" x2="1244" y2="54"/>
+    </g>
+
+    <!-- Header -->
+    <text x="36" y="36" class="mono" font-size="11" letter-spacing="1.8" fill="#A5B4FC">02  /  LIVE SYSTEM TELEMETRY  ·  FLAGSHIP PROJECTS</text>
+    <text x="1244" y="36" text-anchor="end" class="mono" font-size="10" letter-spacing="1.4" fill="#64748B">3 ACTIVE BUILDS</text>
+
+    <!-- MODULE 1: PACS Radar HUD -->
+    <g transform="translate(36, 72)">
+      <text x="0" y="14" class="mono" font-size="10" letter-spacing="1.4" fill="#38BDF8">RF // 01  ·  ANTI-JAMMING</text>
+      <text x="0" y="42" class="sans" font-size="22" font-weight="600" fill="#F8FAFC">PACS Shield</text>
+      <text x="0" y="62" class="mono" font-size="10.2" fill="#94A3B8">&lt;800g · CNN+LSTM · FHSS · Mesh</text>
+
+      <!-- Animated Radar Dial -->
+      <g transform="translate(76, 148)">
+        <circle cx="0" cy="0" r="62" stroke="#38BDF8" stroke-opacity="0.24" fill="#38BDF8" fill-opacity="0.04"/>
+        <circle cx="0" cy="0" r="42" stroke="#38BDF8" stroke-opacity="0.20" stroke-dasharray="3 4"/>
+        <circle cx="0" cy="0" r="20" stroke="#7DD3FC" stroke-opacity="0.26"/>
+        <line x1="-62" y1="0" x2="62" y2="0" stroke="#38BDF8" stroke-opacity="0.16"/>
+        <line x1="0" y1="-62" x2="0" y2="62" stroke="#38BDF8" stroke-opacity="0.16"/>
+        <!-- Rotating sweep sector -->
+        <path class="radar-arm" d="M0 0 L0 -62 A62 62 0 0 1 44 -44 Z" fill="url(#radarSweep)" transform="translate(0, 0)"/>
+        <circle cx="24" cy="-22" r="3" fill="#34D399"/>
+        <circle cx="-18" cy="28" r="2.5" fill="#38BDF8"/>
+        <circle cx="0" cy="0" r="3" fill="#FFFFFF"/>
+      </g>
+
+      <!-- Readouts -->
+      <text x="164" y="128" class="sans" font-size="28" font-weight="600" fill="#E0F2FE">96.8%</text>
+      <text x="164" y="146" class="mono" font-size="9.5" letter-spacing="1.2" fill="#7DD3FC">DETECTION ACC</text>
+      <text x="164" y="182" class="sans" font-size="22" font-weight="600" fill="#CBD5E1">&lt;120ms</text>
+      <text x="164" y="198" class="mono" font-size="9.5" letter-spacing="1.2" fill="#94A3B8">JETSON NANO</text>
+    </g>
+
+    <!-- MODULE 2: Crop Yield Oscilloscope -->
+    <g transform="translate(462, 72)">
+      <text x="0" y="14" class="mono" font-size="10" letter-spacing="1.4" fill="#34D399">GEO // 02  ·  EARTH ENGINE</text>
+      <text x="0" y="42" class="sans" font-size="22" font-weight="600" fill="#F8FAFC">Crop Yield Anomaly</text>
+      <text x="0" y="62" class="mono" font-size="10.2" fill="#94A3B8">Sentinel-1/2 · ECMWF · Z-score</text>
+
+      <!-- Animated NDVI/RVI waveform chart -->
+      <g transform="translate(0, 88)">
+        <rect width="356" height="92" rx="10" fill="#FFFFFF" fill-opacity="0.025" stroke="#34D399" stroke-opacity="0.20"/>
+        <line x1="16" y1="46" x2="340" y2="46" stroke="#FFFFFF" stroke-opacity="0.08" stroke-dasharray="3 5"/>
+        <path d="M16 64 C52 24, 88 22, 124 48 C160 74, 196 18, 232 34 C268 50, 304 20, 340 40" stroke="#34D399" stroke-opacity="0.20" stroke-width="2" fill="none"/>
+        <path class="ndvi-line" d="M16 64 C52 24, 88 22, 124 48 C160 74, 196 18, 232 34 C268 50, 304 20, 340 40" stroke="url(#ndviGrad)" stroke-width="2.2" fill="none"/>
+        <text x="16" y="19" class="mono" font-size="9" fill="#34D399">NDVI + RVI FUSION</text>
+        <text x="340" y="19" text-anchor="end" class="mono" font-size="9" fill="#7DD3FC">GROUPKFOLD</text>
+      </g>
+      <text x="0" y="206" class="mono" font-size="10" fill="#CBD5E1">Leave-Region-Out spatial CV · Zero leakage</text>
+    </g>
+
+    <!-- MODULE 3: Flash-Flood SHAP Heatmap -->
+    <g transform="translate(888, 72)">
+      <text x="0" y="14" class="mono" font-size="10" letter-spacing="1.4" fill="#A5B4FC">XAI // 03  ·  EARLY WARNING</text>
+      <text x="0" y="42" class="sans" font-size="22" font-weight="600" fill="#F8FAFC">Flash-Flood Risk</text>
+      <text x="0" y="62" class="mono" font-size="10.2" fill="#94A3B8">Radar · DEM · Rainfall · SHAP</text>
+
+      <!-- Animated Risk Matrix Grid -->
+      <g transform="translate(0, 88)">
+        <rect width="164" height="92" rx="10" fill="#FFFFFF" fill-opacity="0.025" stroke="#A5B4FC" stroke-opacity="0.20"/>
+        <g transform="translate(14, 14)">
+          <rect class="h1" x="0" y="0" width="22" height="18" rx="4" fill="#38BDF8"/>
+          <rect class="h2" x="28" y="0" width="22" height="18" rx="4" fill="#818CF8"/>
+          <rect class="h3" x="56" y="0" width="22" height="18" rx="4" fill="#34D399"/>
+          <rect class="h1" x="84" y="0" width="22" height="18" rx="4" fill="#A5B4FC"/>
+          <rect class="h2" x="112" y="0" width="22" height="18" rx="4" fill="#38BDF8"/>
+
+          <rect class="h3" x="0" y="24" width="22" height="18" rx="4" fill="#818CF8"/>
+          <rect class="h1" x="28" y="24" width="22" height="18" rx="4" fill="#38BDF8"/>
+          <rect class="h2" x="56" y="24" width="22" height="18" rx="4" fill="#F87171"/>
+          <rect class="h3" x="84" y="24" width="22" height="18" rx="4" fill="#FBBF24"/>
+          <rect class="h1" x="112" y="24" width="22" height="18" rx="4" fill="#818CF8"/>
+
+          <rect class="h2" x="0" y="48" width="22" height="18" rx="4" fill="#34D399"/>
+          <rect class="h3" x="28" y="48" width="22" height="18" rx="4" fill="#A5B4FC"/>
+          <rect class="h1" x="56" y="48" width="22" height="18" rx="4" fill="#38BDF8"/>
+          <rect class="h2" x="84" y="48" width="22" height="18" rx="4" fill="#34D399"/>
+          <rect class="h3" x="112" y="48" width="22" height="18" rx="4" fill="#7DD3FC"/>
+        </g>
+
+        <text x="184" y="34" class="sans" font-size="18" font-weight="600" fill="#E0E7FF">SHAP</text>
+        <text x="184" y="50" class="mono" font-size="9.5" fill="#A5B4FC">EXPLAINABLE</text>
+        <text x="184" y="70" class="mono" font-size="9.5" fill="#94A3B8">CALIBRATED</text>
+        <text x="184" y="84" class="mono" font-size="9.5" fill="#34D399">ALERT MAPS</text>
+      </g>
+      <text x="0" y="206" class="mono" font-size="10" fill="#CBD5E1">Real-time hilly-terrain landslide &amp; flood</text>
+    </g>
+  </g>
+  <rect x="0.5" y="0.5" width="1279" height="319" rx="16" stroke="url(#hudStroke)" stroke-width="1"/>
+</svg>
